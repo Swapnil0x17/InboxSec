@@ -18,7 +18,6 @@ import { ThreatIntelView } from './components/IntelligenceViews.tsx';
 import { InvestigationWorkspace } from './components/InvestigationWorkspace.tsx';
 import { ReportsAndEvaluationView, SettingsAndSystemView } from './components/OperationsViews.tsx';
 import { formatUtcDate, RiskTag } from './components/StatusTag.tsx';
-import { DEMO_INVESTIGATION_PHISHING } from './data/demoData.ts';
 import { api } from './lib/api.ts';
 import type { DashboardResponse, InvestigationDetail, NavSection } from './types.ts';
 
@@ -79,10 +78,6 @@ export default function App() {
   const loadActiveDetail = useCallback(async (id: string | null) => {
     if (!id) {
       setActiveDetail(null);
-      return;
-    }
-    if (id === DEMO_INVESTIGATION_PHISHING.investigation.id) {
-      setActiveDetail(DEMO_INVESTIGATION_PHISHING);
       return;
     }
     try {
@@ -157,13 +152,6 @@ export default function App() {
     setInvSubMode('new');
     setSection('investigations');
     setMobileMenuOpen(false);
-  }
-
-  function openDemoPreview() {
-    setActiveInvestigationId(DEMO_INVESTIGATION_PHISHING.investigation.id);
-    setActiveDetail(DEMO_INVESTIGATION_PHISHING);
-    setInvSubMode('workspace');
-    setSection('investigations');
   }
 
   return (
@@ -320,7 +308,6 @@ export default function App() {
                 setActiveInvestigationId(id);
                 setInvSubMode('workspace');
               }}
-              onPreviewDemo={openDemoPreview}
               onQuickUploadEml={handleQuickUploadEml}
               onRefresh={loadDashboard}
             />

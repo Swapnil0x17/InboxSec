@@ -11,7 +11,7 @@ interface DashboardViewProps {
   onNavigate: (section: NavSection) => void;
   onStartInvestigation: () => void;
   onSelectInvestigation: (id: string) => void;
-  onPreviewDemo: () => void;
+  onPreviewDemo?: () => void;
   onQuickUploadEml: (file: File) => void;
   onRefresh: () => void;
 }
@@ -124,7 +124,7 @@ export function DashboardView({
           <div className="p-8 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D131F] text-center space-y-4">
             <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">No Investigations Stored Yet</h2>
             <p className="max-w-xl mx-auto text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Operational telemetry is strictly computed from real SQLite investigation records and never fabricated. Start a new investigation with an EML file, raw email, headers, or URL—or inspect an isolated synthetic sample labeled <span className="font-mono">DEMO DATA</span>.
+              Operational telemetry is strictly computed from real SQLite investigation records and never fabricated. Start a new investigation with an EML file, raw email, headers, or URL.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <button
@@ -134,12 +134,14 @@ export function DashboardView({
                 <PlusCircle className="w-4 h-4" />
                 Start First Investigation
               </button>
-              <button
-                onClick={onPreviewDemo}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium rounded-md border border-blue-500/40 bg-blue-500/10 text-blue-600 dark:text-blue-300 hover:bg-blue-500/20 transition-colors"
-              >
-                Explore Sample Workspace (DEMO DATA)
-              </button>
+              {onPreviewDemo && (
+                <button
+                  onClick={onPreviewDemo}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium rounded-md border border-blue-500/40 bg-blue-500/10 text-blue-600 dark:text-blue-300 hover:bg-blue-500/20 transition-colors"
+                >
+                  Explore Sample Workspace (DEMO DATA)
+                </button>
+              )}
             </div>
           </div>
         </div>
