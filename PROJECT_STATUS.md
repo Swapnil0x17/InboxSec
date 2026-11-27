@@ -1,0 +1,17 @@
+# InboxSec Project Status
+
+**Overall Implementation:** Complete core & analyst platform (compiled, linted, and tested locally; optional workstation binaries such as ClamAV/YARA and external API keys remain user-configurable).
+
+## Completed Capabilities
+- **Foundation & 5-Section Workspace**: Express + Vite server (`server.ts`), SQLite schema migrations `v1`, `v2`, and `v3` (`backend/db/database.ts`), clean 5-section navigation (`Overview`, `Investigations`, `Threat Intelligence`, `Reports`, `Settings`) with an 8-tab Investigation Workspace and 9-section Settings hub, plus live SSE streaming.
+- **Email Ingestion & Safe Parsing**: `.eml` upload, raw email, raw headers, body text, suspicious URL, and attachment sample inputs; SHA-256 deduplication, file-size limits, magic-byte inspection, quarantined local evidence vault.
+- **Python Forensics & Header/Auth Analysis**: Python `email.parser` MIME/nested-EML extraction, header discrepancy analysis, Received hop parsing, SPF/DKIM/DMARC state interpretation + consented DNS TXT lookups (`NOT_AVAILABLE` never treated as `FAIL`).
+- **URL Intelligence, Redirect Inspector & Attachment Lab**: Defanging, lookalike/typosquatting detection, shortener/IP/punycode checks, Threat Intel adapters (`URLhaus`, `VirusTotal`, `Google Safe Browsing`, `AbuseIPDB`), consent-gated SSRF-protected manual redirect checker, static PDF/OOXML/ZIP inspection, optional ClamAV/YARA detection.
+- **Multi-Provider AI Architecture & Security**: Modular provider registry supporting Google Gemini (`@google/genai`), OpenAI (`openai`), Anthropic Claude (`@anthropic-ai/sdk`), local Ollama (`/api/tags`, `/api/chat`, streaming), OpenAI-compatible endpoints, plus DeepSeek/Mistral/xAI templates. Provider keys are encrypted at rest via AES-256-GCM (`INBOXSEC_SECRETS_KEY`), masked in all API/UI responses, and validated against SSRF/cloud-metadata URLs. Supports Simple & Advanced per-task model routing with automatic fallback, live connection diagnostics, usage/latency telemetry, and Local-Only Mode enforcement.
+- **InboxSec AI Copilot**: Per-investigation isolated multi-turn chatbot (`ai_conversations` / `ai_messages`) with SSE streaming, Beginner vs Analyst explanation modes, 10 quick forensic prompts, `<UNTRUSTED_EMAIL_DATA>` prompt-injection boundary, hallucinated-reference stripping + clickable evidence citations, consent enforcement, and offline deterministic fallback.
+- **Correlation, Memory, Simulation, Evaluation & Reports**: Entity graph with relationship table fallback, cross-case Indicator Memory, interactive What-If risk simulator, analyst feedback & notes, Security Awareness Mode, labeled precision/recall/F1 evaluation benchmark, isolated `DEMO DATA` preview, and HTML/PDF forensic reports.
+
+## Optional Dependencies
+- **Encryption Master Key (`INBOXSEC_SECRETS_KEY`)**: Required on the server when storing provider API keys encrypted in SQLite; environment-provided keys (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, etc.) remain usable directly on the server.
+- **ClamAV / YARA**: Optional workstation scanners; if absent on host `PATH`, Attachment Lab reports unavailability honestly without fabricating clean verdicts.
+- **External Threat Intel / AI Keys**: When `VIRUSTOTAL_API_KEY`, `GOOGLE_SAFE_BROWSING_API_KEY`, `ABUSEIPDB_API_KEY`, or AI provider keys are absent, or when consent is withheld / `local_only_mode` is enabled, external checks report `NOT_CHECKED` / `PROVIDER UNAVAILABLE` and deterministic forensics + Copilot fallback operate normally.

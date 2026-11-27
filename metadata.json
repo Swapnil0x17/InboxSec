@@ -1,0 +1,8 @@
+{
+  "name": "InboxSec",
+  "description": "Intelligent Email Security & Phishing Investigation Platform combining deterministic email forensics, URL and attachment inspection, evidence correlation, and AI-assisted threat reasoning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
